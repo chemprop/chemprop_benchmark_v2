@@ -16,6 +16,19 @@ tar -xzvf data.tar.gz
 
 The data folder should be placed within the `chemprop_benchmark_v2` folder (i.e. where this README and the `scripts` folder are located).
 
+### Preparing the data files
+
+The Zenodo archive downloaded and extracted above ships each dataset as separate `test.csv`, `train.csv`, and `val.csv` files (suitable for the v1 benchmark), but the v2 benchmark scripts read a single concatenated `data.csv` together with a `splits.json` that records which rows belong to which split. Run `data/v2ify_data.py` once after extracting to produce them:
+
+```
+cd data
+python3 v2ify_data.py barriers_cycloadd barriers_e2 barriers_rdb7 barriers_rgd1 \
+    barriers_sn2 hiv logP multi_molecule pcba_random pcba_random_nans \
+    pcba_scaffold pcqm4mv2 qm9
+```
+
+Each directory named on the command line gets a `data.csv` and a `splits.json` written into it. The `timing` benchmark needs no conversion, as it ships its own data and split files.
+
 ## Benchmarks
 
 The paper reports a large number of benchmarks that can be run individually by executing one of the shell scripts in the `scripts` folder. For example, to run the `barriers_e2` reaction benchmark, activate your Chemprop environment as described in the [Chemprop repository](https://github.com/chemprop/chemprop), and then run (after adapting the path to your Chemprop folder):
